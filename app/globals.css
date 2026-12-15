@@ -34,6 +34,8 @@
     /* Demetra: the sage accent of the app and its wheat mark */
     --color-demetra: #668e7d;
     --color-demetra-mark: #ffffff;
+    /* GRIDEYE: the background of the app, behind its eye mark */
+    --color-grideye: #f9fafb;
     /* --font-areal-web: set by next/font in app/layout.tsx */
     --font-areal: var(--font-areal-web), sans-serif;
     scrollbar-width: none;
