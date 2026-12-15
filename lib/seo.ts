@@ -10,6 +10,7 @@ export type ProjectSlug =
   | "adrenaline-spike"
   | "agora-mcp"
   | "demetra"
+  | "grideye"
   | "bloom-ai"
   | "digital-gallery";
 
@@ -140,6 +141,28 @@ export const PROJECTS_SEO: Record<ProjectSlug, ProjectSeo> = {
     ],
     keywords:
       "Demetra, California cropland, crop map, map dashboard, USDA Cropland Data Layer, gSSURGO soil, NASA POWER climate, crop rotation, crop prediction, AI assistant, NASA Space Apps Challenge",
+  },
+  grideye: {
+    name: "GRIDEYE",
+    metaTitle: "GRIDEYE - Security Risk Intelligence for the Elia Group Grid",
+    description:
+      "System design and web design for GRIDEYE - a map of the Elia and 50Hertz transmission grid that links news, weather and outage signals to the assets they put at risk, with grid scenarios and their cost. Built for the UltraHack Grid Infrastructure AI Hackathon 2026.",
+    heroImage: `${SITE_URL}/grideye/screenshot1.webp`,
+    heroImageWidth: 2844,
+    heroImageHeight: 1528,
+    heroImageAlt:
+      "GRIDEYE - an Emergency alert for an arson attack on a 380 kV pylon near Brussels, on the live grid map",
+    externalUrl: "https://grideye.qaramanis.com",
+    about: [
+      "Energy Infrastructure",
+      "Security Risk Intelligence",
+      "Geospatial Data",
+      "Artificial Intelligence",
+      "System Design",
+      "Web Design",
+    ],
+    keywords:
+      "GRIDEYE, Elia Group, Elia, 50Hertz, transmission grid, security risk intelligence, grid map, load flow, N-1, PyPSA, extreme weather, outages, AI, UltraHack, Grid Infrastructure AI Hackathon",
   },
   "bloom-ai": {
     name: "Bloom AI",
