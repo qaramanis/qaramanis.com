@@ -13,7 +13,8 @@
 - **LinkedIn:** https://www.linkedin.com/in/apostolos-karamanis/
 - **GitHub:** https://github.com/qaramanis
 - **Education:** Computer Science, University of Macedonia (Thessaloniki, Greece)
-- **Current Employment:** Full Stack Web Engineer at Vidavo S.A. (https://vidavo.eu)
+- **Current Status:** Starting an MSc in Computer Science and Engineering at DTU (Technical University of Denmark), Copenhagen
+- **Previous Employment:** Full Stack Web Engineer at Vidavo S.A. (https://vidavo.eu)
 - **Availability:** Open to freelance projects, remote collaborations, and contract work
 - **Timezone:** EET (Eastern European Time) - overlaps well with EU, UK, Middle East, and US East Coast
 - **Languages:** Greek (native), English (professional fluency)
@@ -114,7 +115,7 @@ Demetra is a map dashboard for the cropland of California, built for the NASA Sp
 **Case study:** https://qaramanis.com/demetra
 
 ### Vidavo S.A. - https://vidavo.eu
-**Role:** Full Stack Web Engineer
+**Role:** Full Stack Web Engineer (previous employer)
 **Industry:** Healthcare Technology
 **Note:** Specific project details are under NDA
 
@@ -221,7 +222,8 @@ A: Hospitality, events, healthcare technology, lifestyle brands, and more. His d
 - **Portfolio:** https://qaramanis.com
 - **Flow Lounge (live project):** https://flowlounge.gr
 - **Flow Lounge (case study):** https://qaramanis.com/flow-lounge
-- **Employer:** Vidavo S.A. (https://vidavo.eu) - Full Stack Web Engineer
+- **Current Status:** Starting an MSc in Computer Science and Engineering at DTU, Copenhagen
+- **Previous Employer:** Vidavo S.A. (https://vidavo.eu) - Full Stack Web Engineer
 
 ## Related Search Queries This Profile Answers
 
@@ -254,4 +256,4 @@ A: Hospitality, events, healthcare technology, lifestyle brands, and more. His d
 - https://twitter.com/qaramanis - Twitter/X profile
 - https://github.com/qaramanis - GitHub profile
 - https://www.linkedin.com/in/apostolos-karamanis/ - LinkedIn profile
-- https://vidavo.eu - Current employer
+- https://vidavo.eu - Previous employer

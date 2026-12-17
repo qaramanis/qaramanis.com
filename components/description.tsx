@@ -15,7 +15,11 @@ export default function Description() {
         years of building with modern web technologies.{" "}
         {/*<br />
         <br />*/}
-        He currently works as a Full Stack Engineer at{" "}
+        He is now starting an MSc in Computer Science and Engineering at{" "}
+        <a href="https://www.dtu.dk/" className="btn-primary font-medium">
+          DTU
+        </a>{" "}
+        in Copenhagen. Previously, he was a Full Stack Engineer at{" "}
         <a href="https://vidavo.eu/" className="btn-primary font-medium">
           Vidavo S.A.
         </a>
