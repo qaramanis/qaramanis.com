@@ -102,10 +102,6 @@ export default function RootLayout({
                 "https://www.linkedin.com/in/apostolos-karamanis/",
               ],
               jobTitle: "Creative Developer & Designer",
-              worksFor: {
-                "@type": "Organization",
-                name: "Vidavo S.A.",
-              },
               knowsAbout: [
                 "Web Design",
                 "Web Development",
