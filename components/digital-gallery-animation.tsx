@@ -221,12 +221,12 @@ function AnimationCycle({ onComplete }: { onComplete: () => void }) {
   );
 }
 
-export default function DigitalGalleryAnimation({ className }: { className?: string }) {
+export default function DigitalGalleryAnimation() {
   const [cycle, setCycle] = useState(0);
   const handleComplete = useCallback(() => setCycle((c) => c + 1), []);
 
   return (
-    <div className={`w-full h-full ${className ?? ""}`}>
+    <div className="w-full h-full">
       <AnimationCycle key={cycle} onComplete={handleComplete} />
     </div>
   );

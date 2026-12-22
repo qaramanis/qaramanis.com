@@ -7,7 +7,7 @@ export default function DigitalGalleryContent() {
   const media = (
     <>
       <div className="col-span-12 w-screen -ml-2 md:-ml-4 lg:-ml-8 aspect-[1920/1080] bg-foreground relative overflow-hidden">
-        <DigitalGalleryAnimation className="scale" />
+        <DigitalGalleryAnimation />
       </div>
       <div className="col-span-12 w-full aspect-[2842/1526] bg-foreground relative">
         <Image

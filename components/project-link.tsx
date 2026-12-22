@@ -12,7 +12,7 @@ type ProjectLinkProps = {
 );
 
 const BASE =
-  "flex flex-row mt-4 md:mt-0 gap-2 size-fit btn-primary text-lg md:text-xl text-foreground font-medium group";
+  "flex flex-row mt-4 md:mt-0 gap-2 size-fit btn-primary text-lg md:text-xl text-foreground font-medium";
 
 export default function ProjectLink({
   label,

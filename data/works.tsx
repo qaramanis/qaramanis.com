@@ -117,16 +117,6 @@ const workItems: Omit<Work, "id">[] = [
       render: () => <DemetraWorkItem />,
     },
   },
-  // {
-  //   title: "GDD Digital",
-  //   description: "Web Design",
-  //   categories: ["Web Design", "Branding / Digital Media"],
-  //   url: "/gdd-digital",
-  //   media: {
-  //     type: "image",
-  //     src: "https://5ios91bhrgnfxlta.public.blob.vercel-storage.com/flow-lounge/flow-1.png",
-  //   },
-  // },
 ];
 
 export const works: Work[] = workItems.map((item, index) => ({

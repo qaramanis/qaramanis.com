@@ -95,7 +95,7 @@ export default function RootLayout({
               "@type": "Person",
               name: "Apostolos Karamanis",
               url: "https://qaramanis.com",
-              image: "https://qaramanis.com/profile-image.jpg",
+              image: "https://qaramanis.com/apostolos-karamanis-creative-developer.jpg",
               sameAs: [
                 "https://x.com/qaramanis",
                 "https://github.com/qaramanis",
