@@ -52,11 +52,11 @@ export default function WorkItem({ work }: WorkItemProps) {
 
   if (work.url) {
     return (
-      <Link href={work.url} className="group block">
+      <Link href={work.url} className="block">
         {content}
       </Link>
     );
   }
 
-  return <div className="group">{content}</div>;
+  return <div>{content}</div>;
 }

@@ -32,7 +32,7 @@ export const PROJECTS_SEO: Record<ProjectSlug, ProjectSeo> = {
     name: "Flow Lounge",
     metaTitle: "Flow Lounge - Hookah Lounge Brand & Website",
     description:
-      "Web design, brand identity, and digital media for Flow Lounge - a hookah lounge brand curated by Titto Peronetti for restaurants, hotels, and private events.",
+      "Web design and brand identity for Flow Lounge - a hookah lounge brand curated by Titto Peronetti for restaurants, hotels, and private events.",
     heroImage: `${SITE_URL}/flow-lounge/screenshot1.webp`,
     heroImageWidth: 2844,
     heroImageHeight: 1528,
@@ -65,7 +65,7 @@ export const PROJECTS_SEO: Record<ProjectSlug, ProjectSeo> = {
     heroImage:
       "https://5ios91bhrgnfxlta.public.blob.vercel-storage.com/repower-solutions/repower-1.png",
     heroImageWidth: 1920,
-    heroImageHeight: 1027,
+    heroImageHeight: 1030,
     heroImageAlt:
       "Repower Solutions - energy upgrades and photovoltaics, Thessaloniki",
     about: [
@@ -125,7 +125,7 @@ export const PROJECTS_SEO: Record<ProjectSlug, ProjectSeo> = {
     name: "Demetra",
     metaTitle: "Demetra - Map Dashboard for California Cropland",
     description:
-      "System design and web design for Demetra - a map of California cropland with the crops, estimated revenue, soil and climate of each 990 m block, a 2023 crop prediction and a data-aware AI assistant. Built for the NASA Space Apps Challenge 2026.",
+      "System design for Demetra - a map of California cropland with the crops, estimated revenue, soil and climate of each 990 m block, a 2023 crop prediction and a data-aware AI assistant. Built for the NASA Space Apps Challenge 2026.",
     heroImage: `${SITE_URL}/demetra/screenshot1.webp`,
     heroImageWidth: 2844,
     heroImageHeight: 1528,
@@ -137,7 +137,6 @@ export const PROJECTS_SEO: Record<ProjectSlug, ProjectSeo> = {
       "Geospatial Data",
       "Artificial Intelligence",
       "System Design",
-      "Web Design",
     ],
     keywords:
       "Demetra, California cropland, crop map, map dashboard, USDA Cropland Data Layer, gSSURGO soil, NASA POWER climate, crop rotation, crop prediction, AI assistant, NASA Space Apps Challenge",

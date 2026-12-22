@@ -5,12 +5,8 @@ import { useEffect, useRef } from "react";
 interface EventHorizonProps {
   rotationSpeed?: number;
   diskIntensity?: number;
-  starsOnly?: boolean;
   tilt?: number;
   rotate?: number;
-  bhCenter?: { x: number; y: number };
-  bhScale?: number;
-  chromatic?: number;
   color?: string;
   className?: string;
 }
@@ -32,12 +28,8 @@ uniform float u_time;
 uniform vec2 u_res;
 uniform float u_rotationSpeed;
 uniform float u_diskIntensity;
-uniform float u_starsOnly;
 uniform float u_tilt;
 uniform float u_rotate;
-uniform vec2 u_bhCenter;
-uniform float u_bhScale;
-uniform float u_chromatic;
 uniform vec3 u_color;
 
 const float PI = 3.14159265359;
@@ -164,34 +156,13 @@ vec4 shadeDisk(vec3 hit, vec3 vel, float time) {
     float colorTemp = tProfile * pow(dopplerFactor, 1.8) * 1.2;
     vec3 col = bbColor(colorTemp) * I * dopplerBoost;
 
-    if (u_chromatic > 0.01) {
-        float spectralR = (r - DISK_IN) / (DISK_OUT - DISK_IN);
-        float ringP = ringPhase1;
-        float hue = spectralR * 0.8 + ringP * 0.4;
-
-        vec3 spectrum;
-        spectrum.r = (1.0 - smoothstep(0.0, 0.35, hue))
-                   + smoothstep(0.25, 0.45, hue) * (1.0 - smoothstep(0.55, 0.7, hue)) * 0.7
-                   + smoothstep(0.85, 1.1, hue) * 0.4;
-        spectrum.g = smoothstep(0.15, 0.4, hue) * (1.0 - smoothstep(0.7, 0.95, hue));
-        spectrum.b = smoothstep(0.5, 0.8, hue)
-                   + smoothstep(0.85, 1.1, hue) * 0.3;
-        spectrum = max(spectrum, 0.05);
-
-        float luma = dot(col, vec3(0.3, 0.5, 0.2));
-        vec3 chromaCol = spectrum * luma * 2.0;
-        col = mix(col, chromaCol, u_chromatic * 0.75);
-    }
-
     float alpha = clamp(I * 1.3, 0.0, 0.96);
     return vec4(col, alpha);
 }
 
 void main() {
     vec2 fc = gl_FragCoord.xy;
-    vec2 ctr = (u_bhScale > 0.0 ? u_bhCenter : vec2(0.5)) * u_res;
-    float sc = u_bhScale > 0.0 ? u_bhScale : 1.0;
-    vec2 uv = (fc - ctr) * sc / u_res.x;
+    vec2 uv = (fc - 0.5 * u_res) / u_res.x;
 
     float camR = 28.0;
     float orbit = u_time * 0.055 * u_rotationSpeed;
@@ -212,12 +183,6 @@ void main() {
     vec3 ru = -sr * rt + cr * up;
 
     vec3 rd = normalize(fwd + uv.x * rr + uv.y * ru);
-
-    if (u_starsOnly > 0.5) {
-        vec3 s = starField(rd);
-        gl_FragColor = vec4(pow(s, vec3(0.45)), 1.0);
-        return;
-    }
 
     vec3 pos = eye;
     vec3 vel = rd;
@@ -298,11 +263,9 @@ void main() {
     col = col * (1.0 - diskAccum.a) + diskAccum.rgb;
 
     float ringDist = abs(minR - 1.5 * RS);
-    float chromo = u_chromatic;
-
-    float baseChroma = 0.1 + 0.5 * chromo;
-    float spread = 0.08 + 0.18 * chromo;
-    float falloff = 20.0 + 15.0 * (1.0 - chromo);
+    float baseChroma = 0.1;
+    float spread = 0.08;
+    float falloff = 35.0;
     float rRing = exp(-(ringDist + spread) * (ringDist + spread) * falloff);
     float bRing = exp(-(ringDist - spread) * (ringDist - spread) * falloff);
     col.r += rRing * 0.3 * baseChroma;
@@ -326,12 +289,8 @@ interface UniformLocations {
   res: WebGLUniformLocation | null;
   rotationSpeed: WebGLUniformLocation | null;
   diskIntensity: WebGLUniformLocation | null;
-  starsOnly: WebGLUniformLocation | null;
   tilt: WebGLUniformLocation | null;
   rotate: WebGLUniformLocation | null;
-  bhCenter: WebGLUniformLocation | null;
-  bhScale: WebGLUniformLocation | null;
-  chromatic: WebGLUniformLocation | null;
   color: WebGLUniformLocation | null;
 }
 
@@ -355,12 +314,8 @@ function compileShader(
 export default function EventHorizon({
   rotationSpeed = 0.3,
   diskIntensity = 1.0,
-  starsOnly = false,
   tilt: tiltProp = 0.0,
   rotate: rotateProp = 0.0,
-  bhCenter,
-  bhScale = 0.0,
-  chromatic = 0.0,
   color = "#ffffff",
   className,
 }: EventHorizonProps) {
@@ -429,12 +384,8 @@ export default function EventHorizon({
       res: gl.getUniformLocation(prog, "u_res"),
       rotationSpeed: gl.getUniformLocation(prog, "u_rotationSpeed"),
       diskIntensity: gl.getUniformLocation(prog, "u_diskIntensity"),
-      starsOnly: gl.getUniformLocation(prog, "u_starsOnly"),
       tilt: gl.getUniformLocation(prog, "u_tilt"),
       rotate: gl.getUniformLocation(prog, "u_rotate"),
-      bhCenter: gl.getUniformLocation(prog, "u_bhCenter"),
-      bhScale: gl.getUniformLocation(prog, "u_bhScale"),
-      chromatic: gl.getUniformLocation(prog, "u_chromatic"),
       color: gl.getUniformLocation(prog, "u_color"),
     };
     uniformsRef.current = uniforms;
@@ -466,12 +417,8 @@ export default function EventHorizon({
       gl!.uniform1f(uniforms.time, t);
       gl!.uniform1f(uniforms.rotationSpeed, rotationSpeed);
       gl!.uniform1f(uniforms.diskIntensity, diskIntensity);
-      gl!.uniform1f(uniforms.starsOnly, starsOnly ? 1.0 : 0.0);
       gl!.uniform1f(uniforms.tilt, tiltRef.current);
       gl!.uniform1f(uniforms.rotate, rotateRef.current);
-      gl!.uniform2f(uniforms.bhCenter, bhCenter?.x ?? 0.0, bhCenter?.y ?? 0.0);
-      gl!.uniform1f(uniforms.bhScale, bhScale);
-      gl!.uniform1f(uniforms.chromatic, chromatic);
       const [cr, cg, cb] = parseHexToGL(color);
       gl!.uniform3f(uniforms.color, cr, cg, cb);
       gl!.drawArrays(gl!.TRIANGLES, 0, 3);
@@ -526,15 +473,7 @@ export default function EventHorizon({
       gl.deleteShader(fragShader);
       if (buf) gl.deleteBuffer(buf);
     };
-  }, [
-    rotationSpeed,
-    diskIntensity,
-    starsOnly,
-    bhCenter,
-    bhScale,
-    chromatic,
-    color,
-  ]);
+  }, [rotationSpeed, diskIntensity, color]);
 
   return (
     <canvas

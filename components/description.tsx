@@ -13,8 +13,6 @@ export default function Description() {
         <br />
         His work is grounded in a Computer Science background and shaped by
         years of building with modern web technologies.{" "}
-        {/*<br />
-        <br />*/}
         He is now starting an MSc in Computer Science and Engineering at{" "}
         <a href="https://www.dtu.dk/" className="btn-primary font-medium">
           DTU
@@ -39,7 +37,7 @@ export default function Description() {
         .
       </div>
       <div className="col-span-12 md:col-start-1 md:col-span-2 flex flex-col items-start text-start mt-4 md:mt-12">
-        <div className="flex flex-col text- md:text-xl text-accent">
+        <div className="flex flex-col md:text-xl text-accent">
           <div className="text-xl md:text-2xl text-foreground font-medium">
             Capabilities
           </div>
