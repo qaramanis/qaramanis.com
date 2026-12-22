@@ -5,6 +5,7 @@ import RepowerSolutionsWorkItem from "@/components/repower-solutions/repower-sol
 import AdrenalineSpikeWorkItem from "@/components/adrenaline-spike/adrenaline-spike";
 import AgoraMcpWorkItem from "@/components/agora-mcp/agora-mcp";
 import DemetraWorkItem from "@/components/demetra/demetra";
+import GrideyeWorkItem from "@/components/grideye/grideye";
 
 export const WORK_CATEGORIES = [
   "Web Design",
@@ -115,6 +116,16 @@ const workItems: Omit<Work, "id">[] = [
     media: {
       type: "component",
       render: () => <DemetraWorkItem />,
+    },
+  },
+  {
+    title: "GRIDEYE",
+    description: "System Design, Web Design",
+    categories: ["System Design", "Web Design"],
+    url: "/grideye",
+    media: {
+      type: "component",
+      render: () => <GrideyeWorkItem />,
     },
   },
 ];
