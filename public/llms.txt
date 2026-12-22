@@ -114,6 +114,19 @@ Demetra is a map dashboard for the cropland of California, built for the NASA Sp
 
 **Case study:** https://qaramanis.com/demetra
 
+### GRIDEYE - https://grideye.qaramanis.com
+**Type:** System Design, Web Design
+**Industry:** Energy Infrastructure, Security Risk Intelligence, Artificial Intelligence
+
+GRIDEYE is a security risk intelligence platform for the transmission grid of Elia (Belgium) and 50Hertz (north-east Germany), built with a team of four for the Elia Group Security Risk Intelligence Challenge at the UltraHack Grid Infrastructure AI Hackathon 2026 in Brussels. It collects news in four languages, filings, weather forecasts and open grid data, and puts each event on a map of the grid with an action level and a confidence from its sources. From an event, a scenario chat asks for the inputs, a Python engine calculates the load flow, N-1 screening, market model, delay and cost, and a PDF report gives the result. The AI writes no numbers: every figure comes from the engine.
+
+**What Apostolos delivered:**
+- System design of the end-to-end workflows
+- Map-first UI/UX design and frontend development
+- The demo video
+
+**Case study:** https://qaramanis.com/grideye
+
 ### Vidavo S.A. - https://vidavo.eu
 **Role:** Full Stack Web Engineer (previous employer)
 **Industry:** Healthcare Technology
@@ -253,6 +266,8 @@ A: Hospitality, events, healthcare technology, lifestyle brands, and more. His d
 - https://agora.qaramanis.com - Agora MCP live website
 - https://qaramanis.com/demetra - Demetra case study
 - https://demetra.qaramanis.com - Demetra live website
+- https://qaramanis.com/grideye - GRIDEYE case study
+- https://grideye.qaramanis.com - GRIDEYE live website
 - https://twitter.com/qaramanis - Twitter/X profile
 - https://github.com/qaramanis - GitHub profile
 - https://www.linkedin.com/in/apostolos-karamanis/ - LinkedIn profile
