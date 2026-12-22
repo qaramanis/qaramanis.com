@@ -6,7 +6,7 @@ Personal portfolio site. Static pages, no backend.
 
 - Next.js 16 (App Router), React 19, TypeScript 5 (strict)
 - Tailwind CSS 4 (`app/globals.css`), ESLint 9 (`eslint-config-next`)
-- Motion: `framer-motion` and `gsap`
+- Motion: `framer-motion`
 - Package manager: pnpm. Do not use npm or yarn.
 
 ## Commands

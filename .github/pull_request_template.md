@@ -11,6 +11,6 @@
 <!-- The exact step: revert commit, feature flag name, or migration rollback command. -->
 
 ## Checklist
-- [ ] Lint, type check, and tests pass locally
+- [ ] Lint, type check, and build pass locally (the project has no tests)
 - [ ] /code-review and /security-review were run, and the findings are resolved
 - [ ] No secrets or personal data in the diff

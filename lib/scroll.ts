@@ -51,16 +51,3 @@ export function scrollToElement(elementId: string, offset: number = 0): void {
     behavior: reduceMotion ? "instant" : "smooth",
   });
 }
-
-/**
- * Scrolls to a specific Y position
- * @param position - The Y position to scroll to
- */
-export function scrollToPosition(position: number): void {
-  if (typeof window === "undefined") return;
-
-  window.scrollTo({
-    top: position,
-    behavior: "smooth",
-  });
-}

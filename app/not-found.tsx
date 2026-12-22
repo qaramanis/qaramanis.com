@@ -7,7 +7,7 @@ export default function NotFound() {
         <h1 className="text-2xl md:text-4xl lg:text-6xl font-bold text-foreground">
           404
         </h1>
-        <div className="text-base md:text-lg text-accent font-">
+        <div className="text-base md:text-lg text-accent">
           <div> How did you get here?</div>
           <br />
           <pre>{`¯ \\_(ツ)_/¯`}</pre>

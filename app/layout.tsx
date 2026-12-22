@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://qaramanis.com"),
   title: "Apostolos Karamanis - Creative Developer & Designer",
   description:
-    "Independent creative developer from Thessaloniki, Greece. Specializing in web design, branding, creative direction, and digital experiences. He designs and builds modern, animation-rich websites with Next.js, React, and TypeScript.",
+    "Independent creative developer from Thessaloniki, Greece. Portfolio of web design, brand identity, and system design projects.",
   keywords:
-    "Apostolos Karamanis, Creative Developer, Web Design, Branding, Creative Direction, Web Development, Next.js, React, TypeScript, GSAP, Freelance, Thessaloniki, Greece",
+    "Apostolos Karamanis, Creative Developer, Web Design, Brand Identity, System Design, System Infrastructure, Design Strategy, Creative Direction, Next.js, React, TypeScript, Thessaloniki, Greece",
   authors: [{ name: "Apostolos Karamanis" }],
   creator: "Apostolos Karamanis",
   publisher: "Apostolos Karamanis",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Apostolos Karamanis - Creative Developer & Designer",
     description:
-      "Independent creative developer from Greece. Web design, branding, creative direction, and digital experiences - designed and built as one unified vision.",
+      "Independent creative developer from Greece. Portfolio of web design, brand identity, and system design projects.",
     url: "https://qaramanis.com/",
     siteName: "Apostolos Karamanis - Creative Developer & Designer",
     images: [
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Apostolos Karamanis - Creative Developer & Designer",
     description:
-      "Independent creative developer from Greece. Web design, branding, creative direction, and animation-rich digital experiences.",
+      "Independent creative developer from Greece. Portfolio of web design, brand identity, and system design projects.",
     images: [
       "https://qaramanis.com/apostolos-karamanis-creative-developer.jpg",
     ],
@@ -95,7 +95,7 @@ export default function RootLayout({
               "@type": "Person",
               name: "Apostolos Karamanis",
               url: "https://qaramanis.com",
-              image: "https://qaramanis.com/profile-image.jpg",
+              image: "https://qaramanis.com/apostolos-karamanis-creative-developer.jpg",
               sameAs: [
                 "https://x.com/qaramanis",
                 "https://github.com/qaramanis",
@@ -104,20 +104,14 @@ export default function RootLayout({
               jobTitle: "Creative Developer & Designer",
               knowsAbout: [
                 "Web Design",
-                "Web Development",
-                "Creative Direction",
-                "Branding",
+                "Brand Identity",
+                "System Design",
+                "System Infrastructure",
                 "Design Strategy",
-                "Digital Media",
-                "Typography",
-                "Visual Design",
-                "User Experience",
+                "Creative Direction",
                 "Next.js",
                 "React",
                 "TypeScript",
-                "GSAP",
-                "Framer Motion",
-                "Animation",
               ],
               alumniOf: {
                 "@type": "CollegeOrUniversity",

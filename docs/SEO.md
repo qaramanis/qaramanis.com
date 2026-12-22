@@ -11,7 +11,7 @@ This document describes the SEO architecture of qaramanis.com and the checklist 
   - `getProjectStructuredData(slug)` - returns the JSON-LD array (`CreativeWork` + `BreadcrumbList`) for that project.
 - **Project page structure** - Every project route follows the same two-file pattern:
   - `app/<slug>/page.tsx` - server component shell. Exports `metadata` and `structuredData`, renders `<JsonLd>` and the content component. Around ~15 lines.
-  - `app/<slug>/<slug>-content.tsx` - the actual page body (images, copy, links). **Stays a server component by default**. Add `"use client"` only when the file actually needs client-only React features (`useState`, `useEffect`, event handlers on built-in elements). Example: `app/bloom-ai/bloom-ai-content.tsx` uses `"use client"` because its video modal needs `useState`. The other four content files don't.
+  - `app/<slug>/<slug>-content.tsx` - the actual page body (images, copy, links). **Stays a server component by default**. Add `"use client"` only when the file actually needs client-only React features (`useState`, `useEffect`, event handlers on built-in elements). Example: `app/bloom-ai/bloom-ai-content.tsx` uses `"use client"` because its video modal needs `useState`. It is the only content file that does.
 - **The server shell looks like this** - the explicit `: Metadata` annotation is required by Next.js's metadata validator, otherwise you'll see *"The Next.js 'metadata' export should be type of 'Metadata' from 'next'."*:
   ```tsx
   import type { Metadata } from "next";
@@ -35,7 +35,7 @@ This document describes the SEO architecture of qaramanis.com and the checklist 
 ## Sitemap & robots
 
 - **`app/sitemap.ts`** generates `/sitemap.xml` at build time and **derives project URLs from `PROJECTS_SEO`** - so adding a new project to `lib/seo.ts` automatically adds it to the sitemap. The home URL is added manually.
-- **`app/robots.ts`** generates `/robots.txt`. Single `User-agent: *` block with the right `Disallow`s, plus a Googlebot allow for PDFs, plus the sitemap reference.
+- **`app/robots.ts`** generates `/robots.txt`. One `User-agent: *` block that allows the site and disallows `/fonts/` (licensed font file), plus the sitemap reference.
 - Do **not** add static `public/sitemap.xml` or `public/robots.txt` files - they will shadow the App Router routes.
 
 ## Structured data (JSON-LD)
@@ -54,8 +54,8 @@ When you ship a project at `/new-project`:
 3. **Create the content component** - `app/new-project/new-project-content.tsx` with the page body, default export named `NewProjectContent`. Add `"use client"` only if the file needs state or browser-only APIs.
 4. **Image `alt` text** - every `<Image>` must have a unique, descriptive `alt`. No `alt="Project Name"` repeated across the page.
 5. **Sitemap** - nothing to do; `app/sitemap.ts` reads from `PROJECTS_SEO` and adds the new entry automatically.
-6. **`public/llms.txt`** - append a section describing the project (industry, technologies, role, live URL). LLMs use this for discoverability.
-7. **Works grid** - add an entry to `data/works.tsx` so the project shows up on the homepage.
+6. **`public/llms.txt`** - add a section with the role, the page URL, the live URL and a short, factual description.
+7. **Works grid** - add an entry to `data/works.tsx` so the project shows up on the homepage. `/digital-gallery` is the exception: it is in the sitemap, but it is not in the grid.
 
 ## OpenGraph images
 
@@ -70,9 +70,9 @@ When you ship a project at `/new-project`:
 
 ## llms.txt
 
-`public/llms.txt` is the LLM-discoverability index. Keep it updated when:
+`public/llms.txt` is a plain, factual summary of the site for LLMs. State only facts, with no promotional text. Keep it updated when:
 - A new project ships (add a project section).
-- Your role, tech stack, or services change materially.
+- Your role, your capabilities (`lib/capabilities.ts`), or the tech stack of the site change.
 - Contact information or external profile URLs change.
 
 ## Common pitfalls
@@ -81,4 +81,4 @@ When you ship a project at `/new-project`:
 - **Don't add `"use client"` to content files unless they need it** - server components render once on the server, ship no JS for their body, and stream faster. Only add `"use client"` when the file uses `useState`, `useEffect`, refs, or DOM event handlers.
 - **Don't re-add `public/sitemap.xml` or `public/robots.txt`** - they shadow the generated routes.
 - **Don't duplicate `alt` text** - search engines and screen readers rely on uniqueness.
-- **Don't hardcode `https://qaramanis.com/` paths inside `openGraph.images`** - since `metadataBase` is set, you can use relative paths like `/foo.jpg` and they'll resolve correctly.
+- **Use absolute URLs for images in JSON-LD** - `metadataBase` resolves relative paths only in the `Metadata` object. `heroImage` feeds both, so build it with `SITE_URL`.
